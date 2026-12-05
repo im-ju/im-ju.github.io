@@ -163,7 +163,7 @@ export const t = {
     },
     contact: {
       title: '연락',
-      lede: 'HRBP · HR Ops · People Systems 등 외국계 한국법인 HR 포지션에 관심이 있습니다.', // ← 지원 직무
+      lede: 'HRBP · HR Ops · People Systems 등 HR 포지션에 관심이 있습니다.', // ← 지원 직무
     },
     footer: {
       line: 'Juyoung You · HR × AX',
@@ -260,7 +260,7 @@ export const t = {
     },
     contact: {
       title: 'Contact',
-      lede: 'Open to HRBP, HR Operations, People Systems and HR Generalist roles at foreign-owned companies in Korea.', // ← target roles
+      lede: 'Open to HRBP, HR Operations, People Systems and HR Generalist roles.', // ← target roles
     },
     footer: {
       line: 'Juyoung You · HR × AX',
