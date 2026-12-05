@@ -1,11 +1,11 @@
 ---
 // 홈 본문. / (ko)와 /en/이 같이 쓴다.
 // 맨 위는 노트북 무대(Stage.astro), 그 아래로 소개 · 업무 원칙 · 프로젝트 목록 · 인사기록 · 경력 · 연락.
-// 프로젝트 이름은 src/data/cases.ts, 상태는 콘텐츠 컬렉션, 화면 문구는 i18n.ts에서 온다.
+// 프로젝트 이름은 src/data/cases.ts, 화면 문구는 i18n.ts에서 온다.
 // 2026-11-19 "복잡하다, 글이 많다"는 피드백으로 홈에는 한 줄짜리만 둔다. 긴 설명은 각 프로젝트 상세 페이지에 있다.
 import type { ComponentProps } from 'astro/types';
 import { getCollection } from 'astro:content';
-import { t, EMAIL, LINKEDIN, STATUS_LABEL, type Locale } from '../i18n';
+import { t, EMAIL, LINKEDIN, type Locale } from '../i18n';
 import { CASES } from '../data/cases';
 import Icon from './Icon.astro';
 import Stage from './Stage.astro';
@@ -28,6 +28,7 @@ const jobs = [...s.log.jobs].reverse().map((j) => {
 const ICONS: Record<string, IconName> = {
   'hris': 'users', 'hrga-hub': 'grid', 'meal-allowance': 'receipt', 'interview-reminder': 'mail',
   'coffee-chat': 'chat', 'guide-redesign': 'scale', 'asset-regulation': 'file',
+  'office-move': 'building', 'server-room': 'terminal',
 };
 
 // 연락 구역 점 그림: 흩어진 점이 모여 이 글자가 된다. 글꼴에 없는 글자거나 캔버스보다 넓으면 빌드를 멈춘다.
@@ -71,8 +72,6 @@ const files = CASES.map((c) => {
     id: c.id,
     short: copy.short,
     title: copy.title,
-    status: STATUS_LABEL[locale][e.data.status],
-    statusKey: e.data.status,
     href: `${prefix}work/${c.id}/`,
     icon: ICONS[c.id],
   };
@@ -103,7 +102,6 @@ const record = s.hero.fields.filter(([k]) => k !== '근무지' && k !== 'Locatio
         <a class="row" href={f.href}>
           <span class="tile"><Icon name={f.icon} size={18} /></span>
           <span class="row-txt"><b>{f.short}</b><span>{f.title}</span></span>
-          <span class="status" data-status={f.statusKey}>{f.status}</span>
           <Icon name="arrow-right" size={16} />
         </a>
       </li>
@@ -232,7 +230,8 @@ const record = s.hero.fields.filter(([k]) => k !== '근무지' && k !== 'Locatio
 
   /* 숫자 세 개: 큰 숫자 위, 설명 아래 */
   .stats { margin: clamp(2rem, 5vh, 3rem) 0 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.5rem; max-width: 46rem; }
-  .stats div { display: flex; flex-direction: column-reverse; gap: 0.2rem; padding-top: 1rem; border-top: 1px solid var(--color-rule-strong); }
+  /* 칸 순서를 뒤집어 쓰므로 flex-end가 위쪽이다: 설명이 몇 줄이든 숫자 세 개가 같은 높이에서 시작한다 */
+  .stats div { display: flex; flex-direction: column-reverse; justify-content: flex-end; gap: 0.2rem; padding-top: 1rem; border-top: 1px solid var(--color-rule-strong); }
   .stats dd { margin: 0; font-size: clamp(1.7rem, 3.6vw, 2.6rem); font-weight: 700; letter-spacing: -0.04em; line-height: 1.1; font-variant-numeric: tabular-nums; }
   .stats dt { font-size: 0.9375rem; color: var(--color-ink-3); line-height: 1.4; }
 
@@ -252,7 +251,6 @@ const record = s.hero.fields.filter(([k]) => k !== '근무지' && k !== 'Locatio
   .row-txt { flex: 1; min-width: 0; display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.1rem 0.8rem; }
   .row-txt b { font-size: 1.0625rem; font-weight: 700; letter-spacing: -0.02em; }
   .row-txt span { color: var(--color-ink-3); line-height: 1.45; }
-  .row .status { flex: none; }
   .row > :global(svg) { flex: none; color: var(--color-ink-3); transition: transform 0.4s var(--ease-spring); }
   .row:hover > :global(svg) { transform: translateX(4px); color: var(--color-ink); }
 

@@ -21,7 +21,7 @@ const L = (ko: string, enText: string) => (en ? enText : ko);
 const N = files.length + 1;
 
 // 데모 화면 순서는 프로젝트 id로 찾는다. 프로젝트를 추가했는데 화면을 안 그렸으면 빌드에서 멈춘다.
-const PANES = ['hris', 'hrga-hub', 'meal-allowance', 'interview-reminder', 'coffee-chat', 'guide-redesign', 'asset-regulation'];
+const PANES = ['hris', 'office-move', 'hrga-hub', 'coffee-chat', 'meal-allowance', 'interview-reminder', 'server-room', 'guide-redesign', 'asset-regulation'];
 const missing = files.filter((f) => !PANES.includes(f.id)).map((f) => f.id);
 if (missing.length) throw new Error(`Stage.astro has no demo screen for: ${missing.join(', ')}. Add a <div class="pane"> for it.`);
 const step = (id: string) => {
@@ -187,6 +187,43 @@ const record = s.hero.fields
                   <div class="chips m-hide">
                     {[L('바로 할 것', 'Quick wins'), L('중기', 'Medium term'), L('장기', 'Long term')].map((c, i) => (
                       <span class="chip rvl" data-at={2000 + i * 150}>{c}</span>
+                    ))}
+                  </div>
+                </div>
+
+                {/* 사옥 이전 — "팀 A"는 가상. 숫자(8개 분야, 5일, 4단계)는 프로젝트 글 그대로 */}
+                <div class="pane" data-i={step('office-move')}>
+                  <header class="p-head"><span class="tile"><Icon name="building" /></span><div><b>{file('office-move').short}</b><span class="sub">{L('매물 찾기부터 이전 후 행정까지', 'From the search to the paperwork after the move')}</span></div></header>
+                  <div class="sg m-hide"><span>{L('업체 선정', 'Vendors')}</span><span class="on">{L('이전 5일', '5-day move')}</span><span>{L('이전 후 행정', 'After the move')}</span></div>
+                  <div class="p-list">
+                    <Row icon="list" title={L('업체 견적 비교', 'Vendor quotes compared')} sub={L('이사 · 인테리어 · 보안 · 정수기 등', 'Movers, interior, security, water and more')} at={150}><span class="p-val">{L('8개 분야+', '8+ categories')}</span></Row>
+                    <Row icon="calendar" title={L('이전 일정', 'Move schedule')} at={260}><span class="bar" data-at="600" style="--to:100%"><i></i></span><span class="p-val"><span data-count="5" data-delay="600">5</span>{L('일', ' days')}</span></Row>
+                  </div>
+                  <p class="p-label">{L('짐 검수 4단계', 'Four checks per team')}</p>
+                  <div class="p-list">
+                    <Row icon="users" title={L('팀 A', 'Team A')} sub={L('물품송표 부착', 'Every item labelled')} at={900}>
+                      <span class="swap" data-at="2600"><span class="chip">{L('검수 중', 'Checking')}</span><span class="chip line">{L('확인됨', 'Confirmed')} ✓</span></span>
+                    </Row>
+                  </div>
+                  <div class="chips">
+                    {[L('배열', 'Arrangement'), L('사진', 'Photo'), L('팀 리드 확인', 'Team-lead check'), L('공유 폴더 업로드', 'Shared-folder upload')].map((c, i) => (
+                      <span class="chip rvl" data-at={1200 + i * 300}>{c} ✓</span>
+                    ))}
+                  </div>
+                </div>
+
+                {/* 서버실 폐쇄 — 숫자(3곳, 6개 부서, 89대 중 84대)는 프로젝트 글 그대로. 84 / 89 = 94% */}
+                <div class="pane" data-i={step('server-room')}>
+                  <header class="p-head"><span class="tile"><Icon name="terminal" /></span><div><b>{file('server-room').short}</b><span class="sub">{L('견적 비교부터 원상복구, 장비 매각까지', 'From quotes to restoration and selling the hardware')}</span></div></header>
+                  <div class="p-list">
+                    <Row icon="list" title={L('업체 견적 비교', 'Vendor quotes compared')} at={150}><span class="p-val"><span data-count="3" data-delay="300">3</span>{L('곳', '')}</span></Row>
+                    <Row icon="users" title={L('조율한 부서', 'Departments coordinated')} sub={L('재무 · 정보보안 등', 'Finance, information security and others')} at={260}><span class="p-val"><span data-count="6" data-delay="500">6</span>{L('개', '')}</span></Row>
+                    <Row icon="copy" title={L('PC 89대', '89 PCs')} sub={L('84대 매각 · 5대 사내 재사용', '84 sold · 5 reused in-house')} at={370}><span class="bar" data-at="800" style="--to:94%"><i></i></span><span class="p-val">84 / 89</span></Row>
+                  </div>
+                  <p class="p-label m-hide">{L('원상복구', 'Restoration')}</p>
+                  <div class="chips">
+                    {[L('회선 해지', 'Line cancelled'), L('UPS 폐기', 'UPS removed'), L('전기 원상복구', 'Power restored'), L('샷시 공사', 'Window frames'), L('폐기물 처리', 'Waste cleared')].map((c, i) => (
+                      <span class="chip rvl" data-at={1300 + i * 250}>{c} ✓</span>
                     ))}
                   </div>
                 </div>
@@ -587,16 +624,17 @@ const record = s.hero.fields
   .app .traffic i { width: 1.2em; height: 1.2em; border-radius: 50%; background: #d8d8dc; }
   .app .s-search { display: flex; align-items: center; justify-content: center; gap: 0.5em; height: 3em; margin-bottom: 0.9em; border-radius: 0.9em; background: #e3e3e6; color: #6b6d73; }
   .app .s-search span { font-size: 1.25em; }
-  .app .s-nav { position: relative; flex: 1; min-height: 0; }
+  /* 메뉴 줄은 세로로 쌓고, 프로젝트가 늘어 자리가 모자라면 줄 높이가 같이 줄어든다 (아래 "재직 중" 칸과 겹치지 않게) */
+  .app .s-nav { position: relative; flex: 1; min-height: 0; display: flex; flex-direction: column; }
   .app .s-hl { position: absolute; left: 0; right: 0; top: 0; height: var(--h, 3.1em); border-radius: 0.9em; background: #111; transform: translateY(var(--y, 0)); transition: transform 0.5s var(--ease-spring); }
-  .app .side-item { position: relative; display: flex; align-items: center; gap: 0.9em; width: 100%; height: 3.1em; padding: 0 0.6em; border: 0; border-radius: 0.9em; background: none; color: #111; font: inherit; letter-spacing: inherit; text-align: left; cursor: pointer; transition: color 0.3s; }
+  .app .side-item { position: relative; display: flex; align-items: center; gap: 0.9em; width: 100%; flex: 0 1 3.1em; min-height: 0; padding: 0 0.6em; border: 0; border-radius: 0.9em; background: none; color: #111; font: inherit; letter-spacing: inherit; text-align: left; cursor: pointer; transition: color 0.3s; }
   .app .side-item .nm { font-size: 1.3em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .app .side-item .tile { width: 2.1em; height: 2.1em; transition: background-color 0.3s; }
   .app .side-item:hover:not(.on) { background: #e6e6e9; }
   .app .side-item.on { color: #fff; }
   .app .side-item.on .tile { background: transparent; }
-  .app .s-label { display: block; padding: 0.9em 0.5em 0.35em; font-size: 1.1em; color: #6b6d73; }
-  .app .s-status { display: flex; align-items: center; gap: 0.8em; padding: 0.8em 1em; border-radius: 1em; background: #fff; border: 0.1em solid #e4e4e7; }
+  .app .s-label { display: block; flex: none; padding: 0.9em 0.5em 0.35em; font-size: 1.1em; color: #6b6d73; }
+  .app .s-status { display: flex; flex: none; align-items: center; gap: 0.8em; margin-top: 0.6em; padding: 0.8em 1em; border-radius: 1em; background: #fff; border: 0.1em solid #e4e4e7; }
   .app .s-status b { display: block; font-size: 1.2em; }
   .app .s-status span { display: block; font-size: 1.05em; color: #63656b; }
 

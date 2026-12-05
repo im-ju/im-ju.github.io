@@ -146,7 +146,7 @@ export const t = {
       recordTitle: '인사기록 카드',
       photoAlt: '유주영 프로필 사진',
       logTitle: '경력',
-      contactTitle: '연락은 이메일이 가장 빠릅니다.',
+      contactTitle: 'Contact',
       copy: '이메일 복사', copied: '복사했습니다', copyFailed: '복사가 안 됐습니다. 주소를 직접 선택해 주세요.',
       // 2026-11 redesign: pinned laptop tour (src/components/Stage.astro) and the sections under it
       tour: {
@@ -167,7 +167,7 @@ export const t = {
     },
     footer: {
       line: 'Juyoung You · HR × AX',
-      note: '이 사이트의 모든 수치는 저장소 소스·커밋 이력·산출 리포트 실측 기준입니다. 임직원 실명과 사내 식별자는 제외했습니다.',
+      note: '이 사이트의 모든 수치는 저장소 소스·커밋 이력·산출 리포트 실측 기준입니다. 임직원 실명과 사내 식별자는 제외했습니다.', // /print/ 마지막 장에만 쓴다. 사이트 바닥글에서는 2026-12-05에 뺐다
       built: '직접 만들었습니다 · Astro · GitHub Pages',
     },
     detail: { back: '작업 파일', next: '다음 파일' },
@@ -244,7 +244,7 @@ export const t = {
       recordTitle: 'Employee record',
       photoAlt: 'Portrait of Juyoung You',
       logTitle: 'Experience',
-      contactTitle: 'Email is the fastest way to reach me.',
+      contactTitle: 'Contact',
       copy: 'Copy email', copied: 'Copied', copyFailed: 'Could not copy. Please select the address.',
       tour: {
         rail: 'Project tour', intro: 'Intro',
